@@ -773,6 +773,7 @@ body{font-family:"WE","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;col
     });
 
     // 손가락
+    if (guide) drawArrowHead(guide.path, t);
     if (guide && !drag) drawHand(guide.path, t);
   }
 
@@ -833,7 +834,9 @@ body{font-family:"WE","Apple SD Gothic Neo","Malgun Gothic",Arial,sans-serif;col
     path.forEach(function (c2, i) { var p = px(c2[0], c2[1]); if (i) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); });
     ctx.stroke();
     ctx.restore();
-    // 끝에 화살촉
+  }
+  // 끝 화살촉 — 상자·펭귄에 가리지 않게 그 위 층에 그린다
+  function drawArrowHead(path, t) {
     var a = px(path[path.length - 2][0], path[path.length - 2][1]), b = px(path[path.length - 1][0], path[path.length - 1][1]);
     var ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
     var pul = 1 + 0.15 * Math.sin(t * 6);
